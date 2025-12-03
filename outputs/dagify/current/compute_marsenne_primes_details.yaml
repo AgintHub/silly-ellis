@@ -1,0 +1,48 @@
+dag_type: plain_text
+description: An execution plan to generate Marsenne primes
+name: compute_marsenne_primes
+nodes:
+  check_prime_candidacy:
+    agent: false
+    description: Verify if a candidate is a prime number
+    name: check_prime_candidacy
+    nodes_depended_on:
+    - fetch_prime_numbers
+    nodes_dependent_on: []
+    prompt: Check if the prime number candidate is indeed a prime, and return true
+      if it is, or false otherwise.
+  define_marsenne_prime_formula:
+    agent: false
+    description: 'Marsenne prime formula: 2^p - 1 for prime p'
+    name: define_marsenne_prime_formula
+    nodes_depended_on: []
+    nodes_dependent_on: []
+    prompt: 'Define the formula for calculating a Marsenne prime: 2^p - 1, where p
+      is a prime number.'
+  fetch_prime_numbers:
+    agent: false
+    description: Get a list of prime numbers
+    name: fetch_prime_numbers
+    nodes_depended_on: []
+    nodes_dependent_on: []
+    prompt: Write a function to generate prime numbers, starting from 2, and yield
+      them one by one.
+  filter_mersenne_primes:
+    agent: false
+    description: Filter out non-prime Marsenne primes
+    name: filter_mersenne_primes
+    nodes_depended_on:
+    - generate_marsenne_primes
+    nodes_dependent_on: []
+    prompt: Verify that each generated Marsenne prime is actually a prime number,
+      and filter out any non-prime values. Return a list of prime Marsenne primes.
+  generate_marsenne_primes:
+    agent: false
+    description: Generate Marsenne primes using the formula
+    name: generate_marsenne_primes
+    nodes_depended_on:
+    - define_marsenne_prime_formula
+    - check_prime_candidacy
+    nodes_dependent_on: []
+    prompt: 'For each prime number found, calculate the corresponding Marsenne prime
+      using the formula: 2^p - 1. Yield each Marsenne prime as it is generated.'
